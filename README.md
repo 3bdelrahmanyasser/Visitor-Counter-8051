@@ -1,6 +1,6 @@
 # Bidirectional Room Visitor Counter
 
-A room occupancy counter for the **8051** microcontroller. Two IR sensors at the doorway tell the difference between someone **entering** and someone **leaving**, and a 16x2 LCD shows how many people are inside. The firmware is written in 8051 assembly.
+A room occupancy counter for the **STC89C52RC** (8051 core) microcontroller. Two IR sensors at the doorway tell the difference between someone **entering** and someone **leaving**, and a 16x2 LCD shows how many people are inside. The firmware is written in 8051 assembly.
 
 ```
 Room Visitors
@@ -51,11 +51,11 @@ flowchart TD
 The code only writes to the LCD, so the LCD's RW pin goes to ground.
 
 **Parts used**
-- AT89S52 microcontroller (with a 40-pin socket)
+- STC89C52RC microcontroller (8051 core, 40-pin DIP, with a socket)
 - 2 x IR obstacle sensors
 - 16x2 character LCD (HD44780 compatible)
 - 11.0592 MHz crystal, capacitors and resistors
-- USBasp programmer
+- USB-to-TTL serial adapter (CH340 or CP2102) for programming
 - Breadboard and jumper wires
 
 ## Firmware
@@ -70,16 +70,21 @@ The code only writes to the LCD, so the LCD's RW pin goes to ground.
 
 ### Build in Keil µVision
 
-1. Create a project and choose the **Atmel AT89S52**.
+1. Create a project and choose a generic 8051 device such as **Atmel AT89C52**. The STC89C52RC is 8051 compatible, so the same code runs on it.
 2. Add `main.asm`.
 3. In **Options for Target**, set the crystal to **11.0592 MHz** and tick **Create HEX file**.
 4. Build. The output is `counter.hex`.
 
-### Flash with USBasp
+### Flash with STC-ISP
 
-1. Open **ProgISP** and select **AT89S52**.
-2. Load `counter.hex`.
-3. Connect the USBasp to the ISP pins (RST, P1.5, P1.6, P1.7) and program the chip.
+The STC89C52RC is programmed over its **serial port** (P3.0 = RXD, P3.1 = TXD) with a USB-to-TTL adapter and the **STC-ISP** software. A USBasp or ProgISP, which program AT89 chips over SPI, will not work and report errors such as "Chip Enable Program Error".
+
+1. Connect the adapter: adapter TX to P3.0 (RXD), adapter RX to P3.1 (TXD), and a common ground.
+2. Open **STC-ISP**, select the MCU type **STC89C52RC**, choose the COM port and set the frequency to 11.0592 MHz.
+3. Open `counter.hex` and click **Download / Program**.
+4. When the software says it is waiting, **turn the chip's power off and on** (cold start). The download begins as the chip powers up.
+
+P3.0 and P3.1 are also the LCD's RS and E pins in this design. If the download fails or the LCD shows garbage while flashing, unplug those two LCD wires during programming and plug them back afterwards.
 
 ### Simulate
 
