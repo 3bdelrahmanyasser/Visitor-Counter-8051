@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Block diagram: two IR sensors on P2.0 and P2.1, an AT89S52, a 16x2 LCD on port 3, a crystal and a USBasp programmer">
+  <rect width="1000" height="520" rx="16" fill="#0b1f1e"/>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" fill="#e8efed">
+    <!-- title -->
+    <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700">Connections (as used by main.asm)</text>
+
+    <!-- IR sensors -->
+    <rect x="40" y="110" width="190" height="80" rx="10" fill="#12302d" stroke="#43d3c5" stroke-width="2"/>
+    <text x="135" y="143" text-anchor="middle" font-size="17" font-weight="700">IR sensor A</text>
+    <text x="135" y="168" text-anchor="middle" font-size="14" fill="#93a39e">outside the door</text>
+    <rect x="40" y="290" width="190" height="80" rx="10" fill="#12302d" stroke="#43d3c5" stroke-width="2"/>
+    <text x="135" y="323" text-anchor="middle" font-size="17" font-weight="700">IR sensor B</text>
+    <text x="135" y="348" text-anchor="middle" font-size="14" fill="#93a39e">inside the door</text>
+
+    <!-- MCU -->
+    <rect x="360" y="90" width="260" height="320" rx="12" fill="#0e3b38" stroke="#7be8b8" stroke-width="3"/>
+    <text x="490" y="128" text-anchor="middle" font-size="22" font-weight="700">AT89S52</text>
+    <text x="490" y="152" text-anchor="middle" font-size="14" fill="#93a39e">8051 microcontroller</text>
+    <text x="378" y="205" font-size="15" font-family="Consolas, monospace">P2.0</text>
+    <text x="378" y="335" font-size="15" font-family="Consolas, monospace">P2.1</text>
+    <text x="520" y="205" font-size="15" font-family="Consolas, monospace">P3.0  RS</text>
+    <text x="520" y="235" font-size="15" font-family="Consolas, monospace">P3.1  E</text>
+    <text x="520" y="265" font-size="15" font-family="Consolas, monospace">P3.4  D4</text>
+    <text x="520" y="295" font-size="15" font-family="Consolas, monospace">P3.5  D5</text>
+    <text x="520" y="325" font-size="15" font-family="Consolas, monospace">P3.6  D6</text>
+    <text x="520" y="355" font-size="15" font-family="Consolas, monospace">P3.7  D7</text>
+    <text x="490" y="392" text-anchor="middle" font-size="13" fill="#93a39e">XTAL1 / XTAL2</text>
+
+    <!-- LCD -->
+    <rect x="780" y="150" width="190" height="230" rx="10" fill="#12302d" stroke="#43d3c5" stroke-width="2"/>
+    <text x="875" y="190" text-anchor="middle" font-size="17" font-weight="700">16x2 LCD</text>
+    <text x="875" y="214" text-anchor="middle" font-size="14" fill="#93a39e">HD44780, 4-bit mode</text>
+    <rect x="800" y="240" width="150" height="56" rx="6" fill="#1d4d3f"/>
+    <text x="875" y="263" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#c9f7e3">Room Visitors</text>
+    <text x="875" y="285" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#c9f7e3">Inside: 03</text>
+    <text x="875" y="330" text-anchor="middle" font-size="13" fill="#93a39e">RW to GND (write only)</text>
+    <text x="875" y="352" text-anchor="middle" font-size="13" fill="#93a39e">contrast pin to a pot</text>
+
+    <!-- crystal -->
+    <rect x="395" y="450" width="190" height="48" rx="10" fill="#12302d" stroke="#43d3c5" stroke-width="2"/>
+    <text x="490" y="480" text-anchor="middle" font-size="15" font-weight="700">11.0592 MHz crystal</text>
+
+    <!-- USBasp -->
+    <rect x="40" y="440" width="230" height="58" rx="10" fill="#12302d" stroke="#43d3c5" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="155" y="466" text-anchor="middle" font-size="15" font-weight="700">USBasp programmer</text>
+    <text x="155" y="486" text-anchor="middle" font-size="12" fill="#93a39e">ISP: RST, P1.5, P1.6, P1.7</text>
+  </g>
+  <g stroke="#43d3c5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 150H300V200H360"/>
+    <path d="M230 330H360"/>
+    <path d="M490 410V450"/>
+    <path d="M270 470H320V385H360" stroke-dasharray="6 4"/>
+  </g>
+  <g stroke="#7be8b8" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M620 280H780"/>
+  </g>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#93a39e" text-anchor="middle">
+    <text x="262" y="138">OUT, active low</text>
+    <text x="290" y="318">OUT, active low</text>
+    <text x="700" y="268">6 lines</text>
+  </g>
+</svg>
